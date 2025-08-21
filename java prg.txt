@@ -1,0 +1,236 @@
+Java Servlet Programs (Topic-wise)
+1. Login & Logout (Username Display)
+
+🔹 login.html
+
+<html>
+<head><title>Login Page</title></head>
+<body>
+    <form method="post" action="LoginServlet">
+        Username: <input type="text" name="username"/>
+        Password: <input type="password" name="password"/>
+        <input type="submit" value="Login"/>
+    </form>
+</body>
+</html>
+
+
+🔹 LoginServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class LoginServlet extends HttpServlet {
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        if("user".equals(username) && "pass".equals(password)) {
+            out.println("<html><body>");
+            out.println("<h2>Welcome, " + username + "!</h2>");
+            out.println("<a href='LogoutServlet'>Logout</a>");
+            out.println("</body></html>");
+        } else {
+            out.println("<html><body>");
+            out.println("<h2>Login Failed</h2>");
+            out.println("</body></html>");
+        }
+        out.close();
+    }
+}
+
+
+🔹 LogoutServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class LogoutServlet extends HttpServlet {
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        out.println("<html><body><h2>You have been logged out.</h2>");
+        out.println("<a href='login.html'>Login Again</a></body></html>");
+
+        out.close();
+    }
+}
+
+2. Current Date & Time
+
+🔹 DateTimeServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.util.*;
+
+public class DateTimeServlet extends HttpServlet {
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        Date date = new Date();
+        out.println("<html><body>");
+        out.println("<h2>Current Date and Time: " + date.toString() + "</h2>");
+        out.println("</body></html>");
+
+        out.close();
+    }
+}
+
+3. Factorial Program
+
+🔹 factorial.html
+
+<html>
+<head><title>Factorial</title></head>
+<body>
+    <form method="post" action="FactorialServlet">
+        Enter Number: <input type="text" name="number"/>
+        <input type="submit" value="Find Factorial"/>
+    </form>
+</body>
+</html>
+
+
+🔹 FactorialServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class FactorialServlet extends HttpServlet {
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        int num = Integer.parseInt(request.getParameter("number"));
+        int fact = 1;
+
+        for(int i = 1; i <= num; i++) {
+            fact *= i;
+        }
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+        out.println("<html><body>");
+        out.println("<h2>Factorial of " + num + " is " + fact + "</h2>");
+        out.println("</body></html>");
+        out.close();
+    }
+}
+
+4. Calculator
+
+🔹 calculator.html
+
+<html>
+<head><title>Calculator</title></head>
+<body>
+    <form method="post" action="CalculatorServlet">
+        Number 1: <input type="text" name="n1"/><br/>
+        Number 2: <input type="text" name="n2"/><br/>
+        <input type="submit" name="op" value="Add"/>
+        <input type="submit" name="op" value="Subtract"/>
+        <input type="submit" name="op" value="Multiply"/>
+        <input type="submit" name="op" value="Divide"/>
+    </form>
+</body>
+</html>
+
+
+🔹 CalculatorServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class CalculatorServlet extends HttpServlet {
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        int n1 = Integer.parseInt(request.getParameter("n1"));
+        int n2 = Integer.parseInt(request.getParameter("n2"));
+        String op = request.getParameter("op");
+        int result = 0;
+
+        switch(op) {
+            case "Add": result = n1 + n2; break;
+            case "Subtract": result = n1 - n2; break;
+            case "Multiply": result = n1 * n2; break;
+            case "Divide": result = n1 / n2; break;
+        }
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+        out.println("<html><body>");
+        out.println("<h2>Result = " + result + "</h2>");
+        out.println("</body></html>");
+        out.close();
+    }
+}
+
+5. Checkbox (Favorite Programming Languages)
+
+🔹 favorite.html
+
+<html>
+<head><title>Favorite Programming Languages</title></head>
+<body>
+    <form method="post" action="FavoriteServlet">
+        <p>Select your favorite programming languages:</p>
+        <input type="checkbox" name="lang" value="Java"/>Java
+        <input type="checkbox" name="lang" value="C++"/>C++
+        <input type="checkbox" name="lang" value="Python"/>Python
+        <input type="checkbox" name="lang" value="JavaScript"/>JavaScript
+        <input type="submit" value="Submit"/>
+    </form>
+</body>
+</html>
+
+
+🔹 FavoriteServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class FavoriteServlet extends HttpServlet {
+    public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String[] langs = request.getParameterValues("lang");
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        out.println("<html><body>");
+        out.println("<h2>Your Favorite Programming Languages are:</h2>");
+
+        if (langs != null) {
+            for(String lang : langs) {
+                out.println("<li>" + lang + "</li>");
+            }
+        } else {
+            out.println("<p>No selection</p>");
+        }
+
+        out.println("</body></html>");
+        out.close();
+    }
+}
+
+
+👉 Now each program is clearly separated by topic (Login, Date/Time, Factorial, Calculator, Checkbox).
+You can create each one in NetBeans by making:
+
+HTML → inside Web Pages folder
+
+Servlet → inside src/java
+
+Do you also want me to prepare a ready-made NetBeans project folder structure (with web.xml mappings included) so you can just import and run in your lab?
